@@ -13,7 +13,7 @@ class Prediction(models.Model):
         return round(self.confidence * 100)
 
 
-    def _str_(self):
+    def __str__(self):
         return f"{self.label} ({self.confidence_percent}%)"
 
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    img { max-width: 100%; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #999; padding: 6px; }
+  </style>
+</head>
+<body>
+  <img src="{{ prediction.image.url }}" alt="Uploaded photo">
+  <h1>{{ prediction.label }}</h1>
+  <p>Confidence: {{ prediction.confidence_percent }}%</p>
+
+  {# Builds the address of the URL named "upload" #}
+  <a href="{% url 'upload' %}">Upload another photo</a>
+
+  <h2>Recent predictions</h2>
+  <table>
+    <tr><th>Label</th><th>Confidence</th><th>When</th></tr>
+    {# One row for each recent prediction #}
+    {% for p in history %}
+      <tr>
+        <td>{{ p.label }}</td>
+        <td>{{ p.confidence_percent }}%</td>
+        <td>{{ p.created_at }}</td>
+      </tr>
+    {# End of the loop #}
+    {% endfor %}
+  </table>
+</body>
+</html>

@@ -2,8 +2,8 @@ import os
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from network import build_cnn
 
-TRAIN_DIR = r"C:\Users\salsm\Downloads\data\training_set\training_set"
-TEST_DIR = r"C:\Users\salsm\Downloads\data\test_set\test_set"
+TRAIN_DIR = r"C:\Users\salsm\Downloads\data\training_set\training_set\training_set"
+TEST_DIR = r"C:\Users\salsm\Downloads\data\test_set\test_set\test_set"
 
 IMG_SIZE = (128, 128)
 BATCH_SIZE = 32
